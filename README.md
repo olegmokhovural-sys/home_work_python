@@ -68,6 +68,16 @@ Visa Platinum 7000 79** **** 6361  # выход функции
     0000 0000 0000 0002
     0000 0000 0000 0003
 
+4. Файл 'decorators.py' содержит функцию 'log' с декораторами.
+
+*** Функция 'log' автоматически логирует начало и конец выполнения функции, а также ее результаты или возникшие ошибки.
+Если 
+filename
+ задан, логи записываются в указанный файл.
+Если 
+filename
+ не задан, логи выводятся в консоль.
+
 ## Тестирование
 
 ### Запуск всех тестов
@@ -81,6 +91,8 @@ pytest tests/test_processing.py
 pytest tests/test_widget.py
 
 pytest tests/test_generators.py
+
+pytest test/test_decorators.py
 
 ### Покрытие тестами
 #### Отчёт в терминале
@@ -96,3 +108,5 @@ src\processing.py 100%
 src\widget.py 85%
 
 src\generators.py 100%
+
+src\decorators.py 100%
