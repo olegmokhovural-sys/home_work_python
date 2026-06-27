@@ -47,7 +47,7 @@ def get_exchange_rate(currency):
 
     except requests.exceptions.RequestException:
         return None  # Ошибка сети
-    except KeyError, ValueError:
+    except (KeyError, ValueError):
         return None  # Ошибка в данных
 
 
