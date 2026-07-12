@@ -1,12 +1,13 @@
-import sys
 import os
+import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "../src"))
 
-import unittest
-from unittest.mock import Mock, patch, mock_open
 import json
-from src.utils import load_transactions, get_exchange_rate, convert_to_rubles
+import unittest
+from unittest.mock import Mock, mock_open, patch
+
+from src.utils import convert_to_rubles, get_exchange_rate, load_transactions
 
 
 class TestTransactions(unittest.TestCase):
