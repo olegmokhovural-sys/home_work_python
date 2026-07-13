@@ -78,6 +78,10 @@ filename
 filename
  не задан, логи выводятся в консоль.
 
+5. Файл read_csv.py осуществляет чтение из файла формата csv и выдает данные в виде списка словарей.
+
+6. Файл read_excl.py осуществляет чтение из файла Excel и выдает данные о транзакциях в виде списка словарей.
+
 ## Тестирование
 
 ### Запуск всех тестов
@@ -92,7 +96,11 @@ pytest tests/test_widget.py
 
 pytest tests/test_generators.py
 
-pytest test/test_decorators.py
+pytest tests/test_decorators.py
+
+pytest tests/test_read_csv.py
+
+pytest tests/test_read_excl.py
 
 ### Покрытие тестами
 #### Отчёт в терминале
@@ -110,3 +118,9 @@ src\widget.py 85%
 src\generators.py 100%
 
 src\decorators.py 100%
+
+src\read_csv.py 80%
+
+src\read_excl.py 80%
+
+
