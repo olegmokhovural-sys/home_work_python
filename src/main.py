@@ -1,8 +1,13 @@
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
+
 from pandas import read_csv, read_excel, read_json
-from funcs_for_main import process_bank_search, process_bank_operations
-from masks import mask_account_number, mask_card_number
-from processing import filter_by_state
+
+from src.funcs_for_main import process_bank_operations, process_bank_search
+from src.masks import mask_account_number, mask_card_number
+from src.processing import filter_by_state
 
 
 def format_date(date):
@@ -11,7 +16,7 @@ def format_date(date):
         return "Дата не указана"
 
     # Если это объект datetime или Timestamp
-    if hasattr(date, 'strftime'):
+    if hasattr(date, "strftime"):
         return date.strftime("%d.%m.%Y")
 
     # Если это строка
