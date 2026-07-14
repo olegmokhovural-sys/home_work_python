@@ -1,4 +1,4 @@
-from src.masks import get_mask_account, get_mask_card_number
+from src.masks import mask_account_number, mask_card_number
 
 
 def mask_account_card(letters_digits: str) -> str:
@@ -28,7 +28,7 @@ def mask_account_card(letters_digits: str) -> str:
     if letters_str == "Счет":
         if len(digits_str) != 20:
             return f"Ошибка: номер счета должен содержать 20 цифр (получено {len(digits_str)})"
-        return f"{letters_str} {get_mask_account(digits_str)}"
+        return f"{letters_str} {mask_account_number(digits_str)}"
     else:
         if len(digits_str) != 16:
             if len(digits_str) > 16:
@@ -37,7 +37,7 @@ def mask_account_card(letters_digits: str) -> str:
                 return f"Ошибка: номер карты содержит {len(digits_str)} цифр (ожидается 16)"
         if len(letters_str) < 2:
             return "Ошибка: название карты слишком короткое"
-        return f"{letters_str} {get_mask_card_number(digits_str)}"
+        return f"{letters_str} {mask_card_number(digits_str)}"
 
 
 # Использование
