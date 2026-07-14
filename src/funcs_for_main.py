@@ -39,6 +39,7 @@ def process_bank_operations(data: List[Dict[str, str]], categories: List[str]) -
 
     return result
 
+
 if __name__ == "__main__":
     data = [
         {"description": "Перевод организации"},
