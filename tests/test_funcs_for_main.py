@@ -1,5 +1,6 @@
 import pytest
-from src.funcs_for_main import process_bank_search, process_bank_operations
+
+from src.funcs_for_main import process_bank_operations, process_bank_search
 
 
 def test_search_found():

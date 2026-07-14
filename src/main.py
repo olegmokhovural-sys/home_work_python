@@ -1,10 +1,29 @@
 import os
-
 from pandas import read_csv, read_excel, read_json
-
 from funcs_for_main import process_bank_search, process_bank_operations
 from masks import mask_account_number, mask_card_number
 from processing import filter_by_state
+
+
+def format_date(date):
+    """Универсальное форматирование даты в формат ДД.ММ.ГГГГ."""
+    if not date:
+        return "Дата не указана"
+
+    # Если это объект datetime или Timestamp
+    if hasattr(date, 'strftime'):
+        return date.strftime("%d.%m.%Y")
+
+    # Если это строка
+    if isinstance(date, str):
+        if "T" in date:
+            parts = date.split("T")[0].split("-")
+            return f"{parts[2]}.{parts[1]}.{parts[0]}"
+        return date
+
+    # Если это что-то другое (например, int)
+    return str(date)
+
 
 def main():
     base_dir = os.path.dirname(os.path.dirname(__file__))
@@ -22,15 +41,18 @@ def main():
 
         if choice == "1":
             print("Для обработки выбран JSON-файл.")
-            transactions = read_json(json_path)
+            df = read_json(json_path)
+            transactions = df.to_dict(orient="records")
             break
         elif choice == "2":
             print("Для обработки выбран CSV-файл.")
-            transactions = read_csv(csv_path)
+            df = read_csv(csv_path)
+            transactions = df.to_dict(orient="records")
             break
         elif choice == "3":
             print("Для обработки выбран XLSX-файл.")
-            transactions = read_excel(excel_path)
+            df = read_excel(excel_path)
+            transactions = df.to_dict(orient="records")
             break
         else:
             print("Неверный выбор. Попробуйте снова.")
@@ -54,10 +76,10 @@ def main():
     if input("Отсортировать операции по дате? Да/Нет: ").lower() == "да":
         sort_order = input("Отсортировать по возрастанию или по убыванию?: ").lower()
         reverse = sort_order == "по убыванию"
-        filtered_transactions.sort(key=lambda x: x.get("date", ""), reverse=reverse)
+        filtered_transactions.sort(key=lambda x: str(x.get("date", "")), reverse=reverse)
 
     if input("Выводить только рублевые транзакции? Да/Нет: ").lower() == "да":
-        filtered_transactions = [t for t in filtered_transactions if t.get("currency_code", "").lower() == "rub"]
+        filtered_transactions = [t for t in filtered_transactions if str(t.get("currency_code", "")).lower() == "rub"]
 
     if input("Отфильтровать список транзакций по определенному слову в описании? Да/Нет: ").lower() == "да":
         keyword = input("Введите слово для фильтрации: ")
@@ -75,11 +97,8 @@ def main():
         print("Распечатываю итоговый список транзакций...\n")
 
         for transaction in filtered_transactions:
-            date = transaction.get("date", "Дата не указана")
-            # Форматируем дату
-            if date and "T" in date:
-                date_parts = date.split("T")[0].split("-")
-                date = f"{date_parts[2]}.{date_parts[1]}.{date_parts[0]}"
+            # Форматируем дату универсальной функцией
+            date = format_date(transaction.get("date"))
 
             description = transaction.get("description", "Описание отсутствует")
             from_account = mask_account_number(transaction.get("from", "Не указан"))
@@ -94,5 +113,6 @@ def main():
     else:
         print("Не найдено ни одной транзакции, подходящей под ваши условия фильтрации")
 
-        if __name__ == "__main__":
-            main()
+
+if __name__ == "__main__":
+    main()
